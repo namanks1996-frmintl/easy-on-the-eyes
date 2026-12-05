@@ -3,16 +3,37 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy: Easy on the eyes</title>
+<meta name="theme-color" content="#050505">
 <link rel="icon" href="../icon.png"><link rel="stylesheet" href="../style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<header class="site"><a href="../"><img src="../icon.png" alt=""></a><a href="../">Easy on the eyes</a><nav><a href="../support/">Support</a><a href="../privacy/">Privacy</a></nav></header>
-<main>
-  <h1>Privacy Policy</h1>
-  <p class="updated">Last updated 30 November 2026</p>
-  <p><strong>Short version:</strong> Easy on the eyes has no accounts and no ads, and it doesn't track you. What the app notices to time your breaks stays on your Mac. Anonymous usage statistics are sent only if you choose to share them.</p>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../icon.png" alt="">Easy on the eyes</a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="opt" href="../#features">Features</a>
+      <a class="opt" href="../#pricing">Pro</a>
+      <a class="opt" href="../support/">Support</a>
+      <a class="opt" href="../privacy/" aria-current="page">Privacy</a>
+      <a class="btn btn-brand btn-sm nav-cta" href="../#download">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Easy on the eyes</span>
+      <h1>Privacy Policy</h1>
+      <p class="updated">Last updated 2 December 2026</p>
+    </div>
+  </section>
+  <div class="wrap doc">
+  <div class="callout"><p><strong>Short version:</strong> Easy on the eyes has no accounts and no ads, and it doesn't track you. What the app notices to time your breaks stays on your Mac. Anonymous usage statistics are sent only if you choose to share them.</p></div>
 
-  <h2>What the app reads on your Mac</h2>
+
+  <h2 id="what-the-app-reads-on-your-mac">What the app reads on your Mac</h2>
   <p>To decide when a break would interrupt you, the app looks at a few things on your Mac. All of it is processed on your Mac. None of it is stored beyond what a feature needs, and none of it is sent anywhere.</p>
   <ul>
     <li><strong>Time since your last keyboard or mouse input</strong>, to notice when you step away. The app never sees what you type.</li>
@@ -23,23 +44,35 @@
   </ul>
   <p>Your settings are saved in the app's own storage on your Mac.</p>
 
-  <h2>Anonymous usage statistics (optional)</h2>
+  <h2 id="iphone-ipad-and-apple-watch">iPhone, iPad and Apple Watch</h2>
+  <p>If you pair a device with your Mac, the Mac sends it your break schedule (when the next break is, and whether a break or pause is on), and the device can send back commands like snooze or pause. They talk directly over your local network, encrypted with a key that only your paired devices hold. Nothing goes through the internet or to us. Pairing uses a QR code shown on your Mac; the app uses the camera only to read that code.</p>
+<p>The iPhone, iPad and Apple Watch apps don't send usage statistics or any other data to us. Their settings and focus timer history stay on the device.</p>
+
+  <h2 id="anonymous-usage-statistics-optional">Anonymous usage statistics (optional)</h2>
   <p>During setup you're asked whether to share anonymous usage statistics. Nothing is pre-selected, and you can change your answer at any time in Settings → General. If you choose to share, the app sends events like "break skipped" or "Smart Pause started for a video, 10–30 minutes". They're sent through TelemetryDeck, an analytics service built for privacy, which anonymises the data before it's stored.</p>
   <p>TelemetryDeck adds general details to each event: the app and macOS version, your Mac's model, your language, region, time zone and screen size, and how often and how long the app is used. Events are grouped by a random identifier created for this app, not one taken from your Mac, and it's hashed before it leaves your Mac.</p>
   <p>These statistics never include web addresses, page or window titles, the names of your apps, calendar content, your computer's name, hardware identifiers or anything you type. They aren't linked to you and aren't used for tracking or advertising.</p>
 
-  <h2>Purchases</h2>
-  <p>Easy on the eyes Pro is sold through the Mac App Store. Apple handles payment, and we never receive your payment details. The app checks your purchase with Apple on your Mac. To manage or cancel a subscription, open your Apple Account settings or the App Store.</p>
+  <h2 id="purchases">Purchases</h2>
+  <p>Easy on the eyes Pro is sold through the App Store, and one purchase covers your Mac, iPhone, iPad and Apple Watch. Apple handles payment, and we never receive your payment details. The app checks your purchase with Apple on each device. To manage or cancel a subscription, open your Apple Account settings or the App Store.</p>
 
-  <h2>Children</h2>
+  <h2 id="children">Children</h2>
   <p>The app doesn't knowingly collect any information from anyone, including children.</p>
 
-  <h2>Changes</h2>
+  <h2 id="changes">Changes</h2>
   <p>If this policy changes, the new version will be posted on this page with a new date.</p>
 
-  <h2>Contact</h2>
+  <h2 id="contact">Contact</h2>
   <p>Questions about privacy: <a href="mailto:naman@farmintelai.com">naman@farmintelai.com</a></p>
+  </div>
 </main>
-<footer><a href="../">Home</a><a href="../support/">Support</a><a href="../privacy/">Privacy Policy</a></footer>
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../icon.png" alt="">Easy on the eyes</a>
+    <nav aria-label="Footer"><a href="../">Home</a><a href="../support/">Support</a><a href="../privacy/">Privacy Policy</a><a href="mailto:naman@farmintelai.com">Contact</a></nav>
+    <p class="small">Screen breaks for your Mac, with companion apps for iPhone, iPad and Apple Watch.</p>
+  </div>
+</footer>
+<script src="../site.js" defer></script>
 </body>
 </html>

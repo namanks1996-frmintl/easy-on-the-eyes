@@ -3,15 +3,41 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Support: Easy on the eyes</title>
+<meta name="theme-color" content="#050505">
 <link rel="icon" href="../icon.png"><link rel="stylesheet" href="../style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<header class="site"><a href="../"><img src="../icon.png" alt=""></a><a href="../">Easy on the eyes</a><nav><a href="../support/">Support</a><a href="../privacy/">Privacy</a></nav></header>
-<main>
-  <h1>Support</h1>
-  <p>Can't find your answer here? Email <a href="mailto:naman@farmintelai.com">naman@farmintelai.com</a> and include your macOS version.</p>
-
-  <h2>Breaks</h2>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../icon.png" alt="">Easy on the eyes</a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="opt" href="../#features">Features</a>
+      <a class="opt" href="../#pricing">Pro</a>
+      <a class="opt" href="../support/" aria-current="page">Support</a>
+      <a class="opt" href="../privacy/">Privacy</a>
+      <a class="btn btn-brand btn-sm nav-cta" href="../#download">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Easy on the eyes</span>
+      <h1>Support</h1>
+      <p>Can't find your answer here? Email <a href="mailto:naman@farmintelai.com">naman@farmintelai.com</a> and include your macOS or iOS version.</p>
+      <ul class="jump" aria-label="Topics">
+        <li><a href="#breaks">Breaks</a></li>
+        <li><a href="#permissions">Permissions</a></li>
+        <li><a href="#iphone-ipad-and-apple-watch">iPhone, iPad and Apple Watch</a></li>
+        <li><a href="#pro-and-purchases">Pro and purchases</a></li>
+        <li><a href="#uninstalling">Uninstalling</a></li>
+      </ul>
+    </div>
+  </section>
+  <div class="wrap doc">
+<h2 id="breaks">Breaks</h2>
   <h3>How do I end a break early?</h3>
   <p>Click <strong>Skip this break</strong> or press Esc twice. How soon you can skip depends on the break mode in Settings → Screen Breaks:</p>
   <ul>
@@ -22,25 +48,48 @@
   <h3>Why didn't a break start?</h3>
   <p>The timer pauses while you're away, outside your active hours, and during Smart Pause (calls, and with Pro also videos, focus apps and full-screen apps). The menu bar shows why it's paused.</p>
 
-  <h2>Permissions</h2>
+  <h2 id="permissions">Permissions</h2>
   <h3>Why does video detection need Screen Recording?</h3>
   <p>macOS only shares browser window titles with apps that have Screen Recording access. Easy on the eyes reads the titles to spot video sites, for example a tab ending in "- YouTube". It never captures images of your screen, and titles never leave your Mac. Grant it in System Settings → Privacy &amp; Security → Screen &amp; System Audio Recording.</p>
   <h3>Why does calendar pause need my calendar?</h3>
   <p>To know when your meetings are. Events are read on your Mac and never sent anywhere.</p>
 
-  <h2>Pro and purchases</h2>
+  <h2 id="iphone-ipad-and-apple-watch">iPhone, iPad and Apple Watch</h2>
+  <h3>How do I pair my iPhone or iPad with my Mac?</h3>
+  <ol>
+    <li>On the Mac, right-click the menu bar icon and choose <strong>Settings…</strong> → <strong>iPhone &amp; Watch</strong> → <strong>Pair a Device</strong>. A QR code appears.</li>
+    <li>On the iPhone or iPad, tap <strong>Pair with Your Mac</strong> and scan the code. The Camera app can scan it too.</li>
+    <li>Allow Camera and Local Network access when asked.</li>
+  </ol>
+  <p>Following your Mac's breaks is part of Pro. The focus timer on the iPhone and iPad is free.</p>
+  <h3>My iPhone can't reach my Mac</h3>
+  <p>Both need to be on the same Wi-Fi network, with the Mac awake and Easy on the eyes running. On the iPhone, check that Easy on the eyes is on in Settings → Privacy &amp; Security → Local Network. On macOS 15 or later, check the same place in System Settings on the Mac. Some guest, hotel and office networks stop devices from talking to each other.</p>
+  <h3>How do I get the Apple Watch app?</h3>
+  <p>It comes with the iPhone app. On your iPhone, open the Watch app, find Easy on the eyes under Available Apps and tap <strong>Install</strong>. The Watch app is part of Pro.</p>
+  <h3>How do I stop my iPhone following my Mac?</h3>
+  <p>On the iPhone, tap <strong>Config</strong>, then <strong>Forget</strong> next to the Mac under Your Macs. To remove the iPhone on the Mac too, use Settings… → iPhone &amp; Watch → <strong>Remove</strong>.</p>
+
+  <h2 id="pro-and-purchases">Pro and purchases</h2>
   <h3>I bought Pro but it isn't unlocked</h3>
-  <p>Open Settings → Pro and click <strong>Restore Purchases</strong>. Pro follows your Apple Account, so use the same account you bought it with.</p>
+  <p>On the Mac, open Settings → Pro and click <strong>Restore Purchases</strong>. On the iPhone or iPad, tap <strong>Config</strong> → <strong>See Plans</strong> → <strong>Restore Purchases</strong>. Pro follows your Apple Account, so use the same account you bought it with. One purchase covers your Mac, iPhone, iPad and Apple Watch.</p>
   <h3>How do I cancel my subscription?</h3>
-  <p>In the App Store, click your name, then Account Settings → Subscriptions → Manage. Or use <strong>Manage Subscription</strong> in Settings → Pro. Cancel at least 24 hours before the renewal date to avoid being charged for the next period.</p>
+  <p>In the App Store, click your name, then Account Settings → Subscriptions → Manage. Or use <strong>Manage Subscription</strong> in Settings → Pro. On an iPhone or iPad, go to Settings → your name → Subscriptions. Cancel at least 24 hours before the renewal date to avoid being charged for the next period.</p>
   <h3>How do I get a refund?</h3>
   <p>Apple handles refunds. Request one at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
   <h3>What happens when the trial or subscription ends?</h3>
   <p>The app keeps working with the free features. Pro settings come back as they were if you subscribe again.</p>
 
-  <h2>Uninstalling</h2>
-  <p>Quit the app from the menu bar icon (Config → Quit), then drag it from Applications to the Trash.</p>
+  <h2 id="uninstalling">Uninstalling</h2>
+  <p>On the Mac, quit the app from the menu bar icon (Config → Quit), then drag it from Applications to the Trash. On an iPhone or iPad, touch and hold the app icon, then tap <strong>Remove App</strong>. This removes the Apple Watch app too.</p>
+  </div>
 </main>
-<footer><a href="../">Home</a><a href="../support/">Support</a><a href="../privacy/">Privacy Policy</a></footer>
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../icon.png" alt="">Easy on the eyes</a>
+    <nav aria-label="Footer"><a href="../">Home</a><a href="../support/">Support</a><a href="../privacy/">Privacy Policy</a><a href="mailto:naman@farmintelai.com">Contact</a></nav>
+    <p class="small">Screen breaks for your Mac, with companion apps for iPhone, iPad and Apple Watch.</p>
+  </div>
+</footer>
+<script src="../site.js" defer></script>
 </body>
 </html>

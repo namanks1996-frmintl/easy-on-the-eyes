@@ -3,42 +3,428 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Easy on the eyes: screen breaks for your Mac</title>
-<meta name="description" content="A Mac menu bar app that reminds you to rest your eyes with short screen breaks, and stays out of the way during meetings, videos and deep work.">
-<link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css">
+<meta name="description" content="A Mac menu bar app that reminds you to rest your eyes with short screen breaks, and stays out of the way during meetings, videos and deep work. With companion apps for iPhone, iPad and Apple Watch.">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="icon.png">
+<link rel="preload" href="fonts/baskervville-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/big-shoulders.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<header class="site"><a href="./"><img src="icon.png" alt=""></a><a href="./">Easy on the eyes</a><nav><a href="support/">Support</a><a href="privacy/">Privacy</a></nav></header>
-<main>
-  <section class="hero">
-    <img src="icon.png" alt="Easy on the eyes app icon">
-    <h1>Easy on the eyes</h1>
-    <p>Short, regular screen breaks for your Mac that wait for your meetings, videos and deep work.</p>
-    <a class="button" href="#download">Download on the Mac App Store</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.6v14.8a1 1 0 0 0 1.5.86l11.6-7.4a1 1 0 0 0 0-1.72L8.5 3.74A1 1 0 0 0 7 4.6z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></symbol>
+  <symbol id="i-forward" viewBox="0 0 24 24"><path fill="currentColor" d="M2.5 6.2v11.6a.8.8 0 0 0 1.25.66L12 12.66V17.8a.8.8 0 0 0 1.25.66l8.2-5.8a.8.8 0 0 0 0-1.32l-8.2-5.8A.8.8 0 0 0 12 6.2v5.14L3.75 5.54A.8.8 0 0 0 2.5 6.2z"/></symbol>
+  <symbol id="i-zzz" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M3.5 13.5h5l-5 6.5h5M11 6.5h4l-4 5h4M16.5 2.5h3.5l-3.5 4h3.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="11" rx="2.6" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13.5" r="8"/><path d="M12 9.5v4.3l2.8 1.8M9.5 2.5h5"/></g></symbol>
+  <symbol id="i-nosign" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="8.6"/><path d="M5.9 5.9l12.2 12.2"/></g></symbol>
+  <symbol id="i-waves" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M3 7.5c3-2.4 6 2.4 9 0s6 2.4 9 0M3 12.5c3-2.4 6 2.4 9 0s6 2.4 9 0M3 17.5c3-2.4 6 2.4 9 0s6 2.4 9 0"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 3.8v4.4h4.4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="currentColor"/><path d="M7.2 12.4l3.2 3.2 6.4-6.8" fill="none" stroke="#0a0a0c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-speaker" viewBox="0 0 24 24"><path fill="currentColor" d="M3.5 9.2h3.6L12 5.2v13.6l-4.9-4H3.5z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.3a8 8 0 0 1 0 11.4"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" d="M2.8 9.2a13.5 13.5 0 0 1 18.4 0M5.9 12.5a9 9 0 0 1 12.2 0M9 15.7a4.6 4.6 0 0 1 6 0"/><circle cx="12" cy="19" r="1.8" fill="currentColor"/></symbol>
+  <symbol id="i-battery" viewBox="0 0 26 24"><rect x="1.5" y="6.5" width="20" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3.6" y="8.6" width="9" height="6.8" rx="1.5" fill="currentColor"/><path d="M23.6 10v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 6.5V12l3.5 2" fill="none" stroke="#0a0a0c" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-bars" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/></symbol>
+  <symbol id="i-away" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><path d="M10 21l1.6-6.2L9 12.5l1-4.5 4 2 2.5 3M11.6 14.8L15 17v4M10 8l-3 2.5v3"/></g></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></symbol>
+  <symbol id="i-menubar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="19" height="17" rx="3"/><path d="M2.5 8h19M14 5.8h4"/></g></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></g></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></g></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="icon.png" alt="">Easy on the eyes</a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="opt" href="#features">Features</a>
+      <a class="opt" href="#pricing">Pro</a>
+      <a class="opt" href="support/">Support</a>
+      <a class="opt" href="privacy/">Privacy</a>
+      <a class="btn btn-brand btn-sm nav-cta" href="#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <canvas class="hero-glow" aria-hidden="true"></canvas>
+    <div class="hero-inner wrap">
+      <div class="app-pill" data-reveal><img src="icon.png" alt="">Easy on the eyes</div>
+      <h1 id="hero-title" data-reveal style="--d:.08s"><span class="l1">Gentle screen breaks</span> <span class="l2">that respect your flow.</span></h1>
+      <p class="lede" data-reveal style="--d:.16s">Easy on the eyes reminds you to look away from the screen, briefly and regularly, and waits while you're on a call, watching a video or deep in your work. It lives in your Mac's menu bar, with companion apps for iPhone, iPad and Apple Watch.</p>
+      <div class="cta-row" data-reveal style="--d:.24s">
+        <a class="btn btn-brand" href="#download">Download on the Mac App Store</a>
+        <a class="btn btn-ghost" href="#sandbox">See how it works</a>
+      </div>
+      <p class="fine" data-reveal style="--d:.3s"><span>Free to download</span><span>macOS 14.6 or later</span><span>No account needed</span></p>
+    </div>
   </section>
 
-  <div class="grid">
-    <div class="card"><h3>Breaks that fit your day</h3><p>Every 20 minutes, or the rhythm you choose, a calm break screen invites you to look away for a few seconds.</p></div>
-    <div class="card"><h3>Smart about interruptions</h3><p>It pauses during calls, notices when you step away, and keeps quiet outside your working hours.</p></div>
-    <div class="card"><h3>Private by design</h3><p>No account and no ads. Everything the app detects stays on your Mac.</p></div>
-  </div>
+  <!-- The simulated Mac -->
+  <section class="section" id="sandbox" aria-labelledby="sandbox-title">
+    <div class="wrap">
+      <header class="section-head" data-reveal>
+        <h2 id="sandbox-title">See how it works</h2>
+        <p>A pretend Mac on a fast clock. Watch a break come and go, or press the buttons to try them yourself.</p>
+      </header>
 
-  <h2>Free and Pro</h2>
-  <div class="grid">
-    <div class="card"><span class="tag">FREE</span><ul>
-      <li>Screen breaks with your own interval and length</li>
-      <li>Skip and snooze</li>
-      <li>Menu bar countdown, pause and active hours</li>
-      <li>Idle and stepped-away detection</li>
-      <li>Pause during calls</li></ul></div>
-    <div class="card"><span class="tag">PRO</span><ul>
-      <li>Smart Pause for videos, focus apps, full screen and screen sharing</li>
-      <li>Blink, posture and hydration reminders</li>
-      <li>Long breaks, Balanced and Brutal modes</li>
-      <li>Pre-break nudge and cursor countdown</li>
-      <li>Calendar pause, custom shortcuts and app icons</li></ul></div>
-  </div>
-  <p id="download">Pro is available monthly, yearly with a 14-day free trial, or as a one-time purchase, on every Mac signed in with your Apple Account. Requires macOS 14.6 or later.</p>
+      <div class="mac" id="mac" data-stage="work" role="group" aria-label="Interactive demo of Easy on the eyes on a Mac" data-reveal>
+        <div class="mac-wall"></div>
+        <div class="mac-bar">
+          <div class="menus" aria-hidden="true"><span><b>Code Editor</b></span><span>File</span><span>Edit</span><span>View</span><span>Window</span></div>
+          <div class="status">
+            <button class="mb-item" id="mbItem" type="button" aria-label="Menu bar timer"><img src="media/mascot.svg" alt="" id="mbIcon"><span id="mbTime">0:08</span></button>
+            <svg aria-hidden="true"><use href="#i-wifi"/></svg>
+            <svg aria-hidden="true" viewBox="0 0 26 24"><use href="#i-battery"/></svg>
+            <span id="mbClock" aria-hidden="true">Sat 5 Dec 1:34 PM</span>
+          </div>
+        </div>
+
+        <div class="win" aria-hidden="true">
+          <div class="win-title"><span class="lights"><i></i><i></i><i></i></span>FocusSession.swift</div>
+          <div class="win-body">
+            <div class="win-side">
+              <div class="grp">Project</div>
+              <div>App.swift</div>
+              <div class="on">FocusSession.swift</div>
+              <div>BreakTimer.swift</div>
+              <div>Settings.swift</div>
+            </div>
+<pre class="code"><span class="l"><span class="k">import</span> SwiftUI</span><span class="l"> </span><span class="l"><span class="k">struct</span> <span class="t">FocusSession</span> {</span><span class="l">    <span class="k">var</span> minutes = <span class="n">20</span></span><span class="l">    <span class="k">var</span> lookAway = <span class="n">20</span> <span class="c">// seconds</span></span><span class="l">    <span class="k">var</span> distance = <span class="s">"20 feet"</span></span><span class="l"> </span><span class="l">    <span class="c">// Rest before your eyes ask you to</span></span><span class="l">    <span class="k">func</span> <span class="f">shouldRest</span>(after seconds: <span class="t">Int</span>) -> <span class="t">Bool</span> {</span><span class="l">        seconds >= minutes * <span class="n">60</span></span><span class="l">    }</span><span class="l">}<span class="caret"></span></span></pre>
+          </div>
+        </div>
+
+        <!-- 1. Pre-break nudge -->
+        <div class="toast nudge layer" id="nudge" role="dialog" aria-label="Pre-break nudge">
+          <div class="nudge-top">
+            <div class="nudge-time" id="nudgeTime">00:05</div>
+            <div class="nudge-text"><b>Time to soften your gaze</b><span>Your eyes deserve a short rest soon...</span></div>
+            <button class="x-btn" type="button" data-act="close" aria-label="Dismiss"><svg><use href="#i-x"/></svg></button>
+          </div>
+          <div class="ui-row">
+            <button class="ui-btn ui-primary" type="button" data-act="start"><svg><use href="#i-play"/></svg>Start break</button>
+            <button class="ui-btn ui-tertiary" type="button" data-act="snooze1"><svg><use href="#i-zzz"/></svg>+1 min</button>
+            <button class="ui-btn ui-tertiary" type="button" data-act="snooze5"><svg><use href="#i-zzz"/></svg>+5 min</button>
+            <button class="ui-btn ui-secondary" type="button" data-act="pause"><svg><use href="#i-pause"/></svg>Pause</button>
+          </div>
+        </div>
+
+        <!-- 2. The break -->
+        <div class="breakscreen layer" id="breakscreen" role="dialog" aria-label="Break screen">
+          <div class="bs-status" aria-hidden="true"><span><svg><use href="#i-clock"/></svg><span id="bsClock">1:34 PM</span></span><span><svg viewBox="0 0 26 24"><use href="#i-battery"/></svg>72%</span></div>
+          <div class="bs-center">
+            <b class="bs-title">Time to rest your eyes</b>
+            <div class="bs-tip" id="bsTip">Look at something 20 feet away and let your shoulders drop</div>
+            <div class="bs-done"><svg><use href="#i-check"/></svg><b>Break complete</b><div class="bs-tip">Well rested! Click anywhere or press any key to resume.</div></div>
+          </div>
+          <div class="bs-bottom">
+            <svg class="bs-wave" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#8b6cff" stop-opacity=".45"/><stop offset=".5" stop-color="#6be0b5" stop-opacity=".22"/><stop offset="1" stop-color="#ffd36b" stop-opacity=".3"/></linearGradient></defs>
+              <path d="M0 120 C 200 60, 380 60, 600 110 S 1000 170, 1200 90 L 1200 200 L 0 200 Z" fill="url(#wg)"/>
+              <path d="M0 150 C 240 110, 420 170, 640 140 S 1000 90, 1200 140 L 1200 200 L 0 200 Z" fill="url(#wg)" opacity=".7"/>
+            </svg>
+            <div class="capsule">
+              <span class="capsule-time" id="bsTime">00:12</span>
+              <div class="skip-group">
+                <div class="snooze-menu">
+                  <button class="ui-btn ui-tertiary" type="button" data-act="snooze1"><svg><use href="#i-zzz"/></svg>Snooze +1 min</button>
+                  <button class="ui-btn ui-tertiary" type="button" data-act="snooze5"><svg><use href="#i-zzz"/></svg>Snooze +5 min</button>
+                </div>
+                <button class="ui-btn ui-primary" type="button" data-act="skip"><svg><use href="#i-forward"/></svg>Skip this break</button>
+              </div>
+              <button class="ui-btn ui-secondary lock-btn" type="button" data-act="lock" aria-label="Lock screen"><svg><use href="#i-lock"/></svg><span>Lock screen</span></button>
+              <button class="ui-btn ui-primary resume-btn" type="button" data-act="resume"><svg><use href="#i-play"/></svg>Resume work</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stepping away -->
+        <div class="dim layer" id="dim" aria-hidden="true"><img src="media/sleeping.svg" alt=""><span id="dimText">You step away for a few minutes…</span></div>
+
+        <!-- 3. Back from away -->
+        <div class="toast idle layer" id="idle" role="dialog" aria-label="Was that a break?">
+          <b>Was that a break?</b>
+          <p>We noticed you were away.<br>Should we start a new session?</p>
+          <div class="ui-row">
+            <button class="ui-btn ui-primary" type="button" data-act="stay"><svg><use href="#i-waves"/></svg>Stay in flow</button>
+            <button class="ui-btn ui-secondary" type="button" data-act="reset"><svg><use href="#i-reset"/></svg>Reset break timer</button>
+          </div>
+        </div>
+      </div>
+
+      <ol class="sim-steps" aria-label="Jump to a moment">
+        <li><button type="button" data-go="nudge" aria-pressed="false"><span class="num">1</span>Pre-break nudge <span class="tag tag-pro">Pro</span></button></li>
+        <li><button type="button" data-go="break" aria-pressed="false"><span class="num">2</span>The break <span class="tag tag-free">Free</span></button></li>
+        <li><button type="button" data-go="away" aria-pressed="false"><span class="num">3</span>Back from away <span class="tag tag-free">Free</span></button></li>
+      </ol>
+      <p class="sim-caption" id="simCaption" aria-live="polite">The next break counts down in the menu bar while you work.</p>
+    </div>
+  </section>
+
+  <hr class="dots">
+
+  <!-- Features -->
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <header class="section-head" data-reveal>
+        <h2 id="features-title">Smart about when to interrupt</h2>
+        <p>A break only helps if it doesn't wreck what you're in the middle of. So it waits.</p>
+      </header>
+      <div class="bento">
+        <article class="card wide" data-reveal>
+          <div class="card-icon"><svg><use href="#i-bars"/></svg></div>
+          <h3>Smart Pause</h3>
+          <p>Breaks hold while you're on a call. With Pro, they also wait while you watch a video, work in a focus app, play or present full screen, share your screen, or sit in a meeting on your calendar.</p>
+          <ul class="chips" aria-label="Smart Pause waits for">
+            <li>Calls <span class="tag tag-free">Free</span></li>
+            <li>Videos</li>
+            <li>Focus apps</li>
+            <li>Full screen</li>
+            <li>Screen sharing</li>
+            <li>Calendar meetings</li>
+          </ul>
+          <p class="note">It all works on your Mac, and nothing it notices is sent anywhere. The <a href="privacy/">privacy policy</a> lists exactly what it checks.</p>
+        </article>
+        <article class="card" data-reveal style="--d:.08s">
+          <div class="card-icon"><svg><use href="#i-away"/></svg></div>
+          <div class="card-title-row"><h3>Notices when you step away</h3><span class="tag tag-free">Free</span></div>
+          <p>Time away from the keyboard and mouse doesn't count toward your next break. When you come back, it asks whether that was a break.</p>
+        </article>
+        <article class="card" data-reveal>
+          <div class="card-icon"><svg><use href="#i-menubar"/></svg></div>
+          <div class="card-title-row"><h3>Always one click away</h3><span class="tag tag-free">Free</span></div>
+          <p>The next break counts down in the menu bar. Start, pause or snooze it from there, and set the interval and length you like.</p>
+        </article>
+        <article class="card" data-reveal style="--d:.06s">
+          <div class="card-icon"><svg><use href="#i-sun"/></svg></div>
+          <div class="card-title-row"><h3>Keeps to your hours</h3><span class="tag tag-free">Free</span></div>
+          <p>Set active hours and you won't get reminders outside your working day.</p>
+        </article>
+        <article class="card" data-reveal style="--d:.12s">
+          <div class="card-icon"><svg><use href="#i-bell"/></svg></div>
+          <div class="card-title-row"><h3>A heads-up first</h3><span class="tag tag-pro">Pro</span></div>
+          <p>A nudge a few seconds before each break, and an optional countdown next to your cursor.</p>
+        </article>
+        <article class="card" data-reveal>
+          <div class="card-icon"><svg><use href="#i-timer"/></svg></div>
+          <div class="card-title-row"><h3>Long breaks</h3><span class="tag tag-pro">Pro</span></div>
+          <p>Every few breaks, a longer one, so you get up and move instead of just looking away.</p>
+        </article>
+        <article class="card wide" data-reveal style="--d:.08s">
+          <div class="card-icon"><svg><use href="#i-sliders"/></svg></div>
+          <div class="card-title-row"><h3>Make it yours</h3><span class="tag tag-pro">Pro</span></div>
+          <p>Custom keyboard shortcuts for the actions you use most, and a choice of app icons.</p>
+          <div class="icon-row"><img src="media/icon-midnight.png" alt="Midnight app icon" width="56" height="56" loading="lazy"><img src="media/icon-silver.png" alt="Silver app icon" width="56" height="56" loading="lazy"><img src="media/icon-sunset.png" alt="Sunset app icon" width="56" height="56" loading="lazy"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <hr class="dots">
+
+  <!-- Wellness reminders -->
+  <section class="section" id="wellness" aria-labelledby="wellness-title">
+    <div class="wrap">
+      <header class="section-head" data-reveal>
+        <span class="tag tag-pro" style="margin-bottom:16px">Pro</span>
+        <h2 id="wellness-title">Blink. Sit tall. Drink water.</h2>
+        <p>Small reminders that fit between your breaks. Each one appears for a moment in a spot you pick, with an optional sound, and your clicks pass straight through it.</p>
+      </header>
+      <div class="reminders">
+        <article class="reminder" data-reveal>
+          <div class="reminder-head"><h3>Blink reminder</h3><button class="sound-btn" type="button" data-sound="blink" aria-pressed="false" aria-label="Play the blink reminder with sound"><svg><use href="#i-speaker"/></svg></button></div>
+          <button class="stage g-blink" type="button" data-anim="blink" aria-label="Play the blink reminder"><span class="anim" id="anim-blink"></span><span class="play-hint">Play</span></button>
+          <p>Reminds you to blink, keeping your eyes refreshed.</p>
+        </article>
+        <article class="reminder" data-reveal style="--d:.08s">
+          <div class="reminder-head"><h3>Posture reminder</h3><button class="sound-btn" type="button" data-sound="posture" aria-pressed="false" aria-label="Play the posture reminder with sound"><svg><use href="#i-speaker"/></svg></button></div>
+          <button class="stage g-posture" type="button" data-anim="posture" aria-label="Play the posture reminder"><span class="anim" id="anim-posture"></span><span class="play-hint">Play</span></button>
+          <p>Gently prompts you to sit upright and let the strain go.</p>
+        </article>
+        <article class="reminder" data-reveal style="--d:.16s">
+          <div class="reminder-head"><h3>Hydration reminder</h3><button class="sound-btn" type="button" data-sound="hydration" aria-pressed="false" aria-label="Play the hydration reminder with sound"><svg><use href="#i-speaker"/></svg></button></div>
+          <button class="stage g-hydration" type="button" data-anim="hydration" aria-label="Play the hydration reminder"><span class="anim" id="anim-hydration"></span><span class="play-hint">Play</span></button>
+          <p>A gentle nudge to drink water through the day.</p>
+        </article>
+      </div>
+      <p class="reminders-foot">Click a card to play it, or the speaker to hear its sound.</p>
+    </div>
+  </section>
+
+  <hr class="dots">
+
+  <!-- Break modes -->
+  <section class="section" id="modes" aria-labelledby="modes-title">
+    <div class="wrap">
+      <header class="section-head" data-reveal>
+        <h2 id="modes-title">Some days a nudge, <em>some days a wall</em></h2>
+        <p>Choose how much of a fight a break puts up when you try to skip it. Casual is free; Balanced and Brutal come with Pro.</p>
+      </header>
+      <div class="modes" id="modeCards">
+        <article class="card mode" data-mode="casual" data-reveal>
+          <div class="mode-demo" aria-hidden="true">
+            <button class="ui-btn ui-tertiary snooze-chip" type="button" tabindex="-1"><svg><use href="#i-zzz"/></svg>Snooze +1 min</button>
+            <div class="capsule"><span class="capsule-time">00:20</span><button class="ui-btn ui-primary skip" type="button" tabindex="-1"><svg><use href="#i-forward"/></svg><span>Skip this break</span></button></div>
+            <div class="done-msg"><svg><use href="#i-check"/></svg><span>Skipped</span></div>
+          </div>
+          <div class="card-title-row"><h3>Casual</h3><span class="tag tag-free">Free</span></div>
+          <p>Skip whenever you like.</p>
+        </article>
+        <article class="card mode" data-mode="balanced" data-reveal style="--d:.08s">
+          <div class="mode-demo" aria-hidden="true">
+            <button class="ui-btn ui-tertiary snooze-chip" type="button" tabindex="-1"><svg><use href="#i-zzz"/></svg>Snooze +1 min</button>
+            <div class="capsule"><span class="capsule-time">00:20</span><button class="ui-btn ui-primary skip" type="button" tabindex="-1"><svg><use href="#i-timer"/></svg><span>Skip in 5s</span></button></div>
+            <div class="done-msg"><svg><use href="#i-check"/></svg><span>Skipped</span></div>
+          </div>
+          <div class="card-title-row"><h3>Balanced</h3><span class="tag tag-pro">Pro</span></div>
+          <p>Skip unlocks after 5 seconds, long enough to actually look away.</p>
+        </article>
+        <article class="card mode" data-mode="brutal" data-reveal style="--d:.16s">
+          <div class="mode-demo" aria-hidden="true">
+            <button class="ui-btn ui-tertiary snooze-chip" type="button" tabindex="-1"><svg><use href="#i-zzz"/></svg>Snooze +1 min</button>
+            <div class="capsule"><span class="capsule-time">00:20</span><button class="ui-btn ui-primary skip" type="button" tabindex="-1"><svg><use href="#i-timer"/></svg><span>Snooze unlocks in 10s</span></button></div>
+            <div class="done-msg"><svg><use href="#i-check"/></svg><span>Snoozed for a minute</span></div>
+          </div>
+          <div class="card-title-row"><h3>Brutal</h3><span class="tag tag-pro">Pro</span></div>
+          <p>No skipping. Snooze unlocks after 10 seconds if you have snoozes left, and the break carries on even if you quit and reopen the app.</p>
+        </article>
+      </div>
+      <div class="modes-foot"><button class="btn btn-ghost btn-sm" type="button" id="modesReplay"><svg><use href="#i-reset"/></svg>Replay</button></div>
+    </div>
+  </section>
+
+  <hr class="dots">
+
+  <!-- Companion -->
+  <section class="section" id="companion" aria-labelledby="companion-title">
+    <div class="wrap split">
+      <div data-reveal>
+        <h2 class="h2" id="companion-title">On your iPhone, iPad and <em>Apple Watch</em></h2>
+        <p>A focus timer of its own, free. With Pro, it also follows your Mac's breaks, wherever you are in the room.</p>
+        <div class="feature-lists">
+          <div class="card">
+            <span class="tag tag-free">Free</span>
+            <ul class="ticks">
+              <li>A focus timer with short rests, and a longer one after each cycle</li>
+              <li>Your own lengths and number of rounds</li>
+              <li>Alerts when a sprint or rest ends, even with the app closed</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="tag tag-pro">Pro</span>
+            <ul class="ticks">
+              <li>Your Mac's countdown to the next break, or the break in progress</li>
+              <li>Start a break, snooze, pause or lock your Mac from across the room</li>
+              <li>Break alerts on your iPhone</li>
+              <li>A Lock Screen countdown</li>
+              <li>An Apple Watch app with watch face complications</li>
+            </ul>
+          </div>
+        </div>
+        <p class="note">Pair once by scanning a code on your Mac. Your devices talk to each other directly over your Wi-Fi, encrypted: no account, no server, no cloud.</p>
+      </div>
+      <div class="devices" data-reveal style="--d:.12s">
+        <div class="glow-blob" style="left:5%;top:10%;background:#4d41ff"></div>
+        <div class="glow-blob" style="right:0;bottom:0;background:#ffb347;opacity:.25"></div>
+        <div class="device d-ipad"><img src="media/ipad.jpg" alt="Easy on the eyes on iPad, following a Mac: the next break starts in 18 minutes" width="825" height="1100" loading="lazy"></div>
+        <div class="device d-iphone"><img src="media/iphone.jpg" alt="Easy on the eyes on iPhone, with Start Break, Pause and snooze buttons" width="506" height="1100" loading="lazy"></div>
+        <div class="device d-watch"><img src="media/watch.jpg" alt="Easy on the eyes on Apple Watch: next break in 18 minutes" width="416" height="496" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="dots">
+
+  <!-- Pricing -->
+  <section class="section" id="pricing" aria-labelledby="pricing-title">
+    <div class="wrap">
+      <header class="section-head" data-reveal>
+        <h2 id="pricing-title">Free, with Pro <em>when you want more</em></h2>
+        <p>The break reminder is free. Pro adds Smart Pause for videos and focus apps, wellness reminders, stricter modes and your Mac's breaks on your other devices.</p>
+      </header>
+      <div class="pricing">
+        <article class="card price-card" data-reveal>
+          <div class="h"><h3>Free</h3><span class="big">$0</span></div>
+          <p class="sub">Everything you need for regular breaks.</p>
+          <ul class="ticks">
+            <li>Screen breaks with your own interval and length</li>
+            <li>Skip and snooze</li>
+            <li>Menu bar countdown, pause and active hours</li>
+            <li>Idle and stepped-away detection</li>
+            <li>Pause during calls</li>
+            <li>A focus timer on iPhone and iPad</li>
+          </ul>
+        </article>
+        <article class="card price-card pro-card" data-reveal style="--d:.08s">
+          <div class="h"><h3>Pro</h3><span class="tag tag-pro">Mac, iPhone, iPad, Watch</span></div>
+          <p class="sub">One purchase, on every Apple device you use.</p>
+          <div class="plans">
+            <div class="plan best"><span class="pn">Yearly</span><span class="pp">$14.99 <small>/ year</small></span><span class="pd">2-week free trial, then about $1.25 a month</span></div>
+            <div class="plan"><span class="pn">Monthly</span><span class="pp">$4.99 <small>/ month</small></span><span class="pd">Cancel anytime</span></div>
+            <div class="plan"><span class="pn">Lifetime</span><span class="pp">$49.99</span><span class="pd">One payment, no renewals</span></div>
+          </div>
+          <ul class="ticks">
+            <li>Smart Pause for videos, focus apps, full screen and screen sharing</li>
+            <li>Blink, posture and hydration reminders</li>
+            <li>Long breaks, Balanced and Brutal modes</li>
+            <li>Pre-break nudge and cursor countdown</li>
+            <li>Calendar pause, custom shortcuts and app icons</li>
+            <li>Your Mac's breaks on iPhone, iPad and Apple Watch</li>
+          </ul>
+        </article>
+      </div>
+      <p class="pricing-note">One purchase covers your Mac, iPhone, iPad and Apple Watch, on every device signed in with your Apple Account. There's no account to create. When a trial or subscription ends, the free features keep working. Prices are in US dollars; the App Store shows the price for your country.</p>
+    </div>
+  </section>
+
+  <!-- Privacy -->
+  <section class="section" style="padding-top:0" aria-labelledby="private-title">
+    <div class="wrap">
+      <div class="card private" data-reveal>
+        <div>
+          <h2 class="h2" id="private-title"><em>Private</em> by design</h2>
+          <a class="link-arrow" href="privacy/">Read the privacy policy <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="private-points">
+          <div><h3>No account</h3><p>Nothing to sign up for. Purchases go through your Apple Account.</p></div>
+          <div><h3>No ads, no tracking</h3><p>Anonymous usage statistics are sent only if you choose to share them.</p></div>
+          <div><h3>Stays on your Mac</h3><p>What the app notices to time your breaks never leaves your Mac. The iPhone, iPad and Apple Watch apps collect no data.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Download -->
+  <section class="section download" id="download" aria-labelledby="download-title">
+    <div class="wrap" data-reveal>
+      <img class="big-icon" src="icon.png" alt="Easy on the eyes app icon" width="128" height="128" loading="lazy">
+      <h2 class="h2" id="download-title">Give your eyes a break</h2>
+      <p>Easy on the eyes is free on the Mac App Store. Pro is an optional in-app purchase, monthly, yearly with a 2-week free trial, or once.</p>
+      <ul class="reqs">
+        <li><b>Mac</b> macOS 14.6 or later</li>
+        <li><b>iPhone and iPad</b> iOS 17 or iPadOS 17 or later</li>
+        <li><b>Apple Watch</b> watchOS 10 or later</li>
+      </ul>
+    </div>
+  </section>
 </main>
-<footer><a href="./">Home</a><a href="support/">Support</a><a href="privacy/">Privacy Policy</a></footer>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="icon.png" alt="">Easy on the eyes</a>
+    <nav aria-label="Footer"><a href="./">Home</a><a href="support/">Support</a><a href="privacy/">Privacy Policy</a><a href="mailto:naman@farmintelai.com">Contact</a></nav>
+    <p class="small">Screen breaks for your Mac, with companion apps for iPhone, iPad and Apple Watch.</p>
+  </div>
+</footer>
+
+<script src="site.js" defer></script>
+<script src="home.js" defer></script>
 </body>
 </html>
