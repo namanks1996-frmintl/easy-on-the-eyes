@@ -70,15 +70,20 @@
     document.addEventListener('visibilitychange', kick);
   })();
 
-  /* ---------- The simulated Mac ---------- */
+  /* ---------- The simulated Mac (a port of the Framer "Interactive Sandbox") ---------- */
   (function sandbox() {
     var mac = $('mac');
     if (!mac) return;
-    var mbTime = $('mbTime'), mbIcon = $('mbIcon'), mbItem = $('mbItem');
-    var nudge = $('nudge'), nudgeTime = $('nudgeTime');
+    var mbTime = $('mbTime'), mbLabel = $('mbLabel');
+    var nudge = $('nudge'), nudgeTime = $('nudgeTime'), nudgeSub = $('nudgeSub');
+    var pauseIcon = $('pauseIcon'), pauseLabel = $('pauseLabel');
+    var badge = $('cursorBadge'), badgeText = $('cursorText');
     var bs = $('breakscreen'), bsTime = $('bsTime'), bsTip = $('bsTip'), bsClock = $('bsClock');
-    var dim = $('dim'), dimText = $('dimText'), idle = $('idle'), caption = $('simCaption');
+    var wave1 = $('wave1'), wave2 = $('wave2');
+    var idle = $('idle'), ring = [].slice.call(idle.querySelectorAll('.idle-ring path')), caption = $('simCaption');
+    var snooze1 = mac.querySelector('[data-act="snooze1"]'), snooze2 = mac.querySelector('[data-act="snooze2"]');
     var steps = [].slice.call(document.querySelectorAll('.sim-steps [data-go]'));
+    var canHover = window.matchMedia('(hover: hover)').matches;
     var TIPS = [ // the same tips the app shows
       'Look at something 20 feet away and let your shoulders drop',
       'Trace the outline of a window in the distance with your eyes',
@@ -92,31 +97,28 @@
       'Gently tilt your head back and let your eyes rest completely'
     ];
     var CAPTIONS = {
-      work: 'The next break counts down in the menu bar while you work.',
-      nudge: 'Pre-break nudge (Pro): a heads-up a few seconds before the break. Start it now, snooze it or pause.',
-      break: 'The break: look at something about 20 feet away for a few seconds.' + (window.matchMedia('(hover: hover)').matches ? ' Hover Skip to see the snooze options.' : ''),
-      done: 'Break complete. Click anywhere to get back to work.',
-      away: 'You step away from your Mac. Time away doesn’t count toward your next break.',
-      idle: 'Back from away: it asks whether that was a break, instead of springing an overdue one on you.',
-      paused: 'Paused. Click the timer in the menu bar to resume.',
-      locked: 'The screen locks while the break carries on.',
-      snoozed: 'Snoozed. Fast-forwarding to the next nudge.',
-      stay: 'Stay in flow: the countdown picks up where it left off.',
-      reset: 'Reset: away counted as your break, so a fresh 20 minutes starts.',
-      closed: 'Nudge dismissed. The break still starts on time.'
+      workspace: 'You’re at work. A break is on its way.',
+      countdown: 'Pre-break nudge (Pro): a heads-up before the break. Start it now, snooze it or pause.' + (canHover ? ' The countdown follows your pointer.' : ''),
+      paused: 'Paused. The countdown picks up again by itself, or press the button to resume now.',
+      'break': 'The break: look at something about 20 feet away for a few seconds.' + (canHover ? ' Hover Skip to see the snooze options.' : ''),
+      'idle-delay': 'You step away from your Mac. Time away doesn’t count toward your next break.',
+      'idle-toast': 'Back from away: it asks whether that was a break, instead of springing an overdue one on you.'
     };
-    var NUDGE_AT = 5, BREAK_LEN = 12;
-    var state = 'work', work = 9, left = 0, ff = false, nudgeClosed = false, awayIn = 0;
-    var tip = Math.floor(Math.random() * TIPS.length), timer = null, running = false, lastCaption = '';
+    // The sandbox's timings, in seconds
+    var WORK = 3.5, COUNTDOWN = 12, BREAK = 10, IDLE_DELAY = 2, TOAST = 5, PAUSE = 10;
+    var phase = 'workspace', secs = COUNTDOWN, left = BREAK, paused = false, pauseLeft = 0, used1 = false, used2 = false;
+    var timer = null, running = false, hovering = false, lastCaption = '';
+    var toastElapsed = 0, toastRaf = 0, toastLast = 0, waveRaf = 0, waveLast = 0, waveT = 0;
 
     function two(n) { return (n < 10 ? '0' : '') + n; }
+    function clock(s) { s = Math.max(0, s); return two(Math.floor(s / 60)) + ':' + two(s % 60); }
     function timeOfDay(d) { var h = d.getHours() % 12 || 12; return h + ':' + two(d.getMinutes()) + (d.getHours() < 12 ? ' AM' : ' PM'); }
     function menuClock() {
       var d = new Date(), days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-      $('mbClock').textContent = days[d.getDay()] + ' ' + d.getDate() + ' ' + months[d.getMonth()] + ' ' + timeOfDay(d);
+      $('mbDate').textContent = days[d.getDay()] + ' ' + d.getDate() + ' ' + months[d.getMonth()];
+      $('mbClock').textContent = timeOfDay(d);
+      bsClock.textContent = timeOfDay(d);
     }
-    function mmss(s) { s = Math.max(0, s); return Math.floor(s / 60) + ':' + two(s % 60); }
-    function clock(s) { s = Math.max(0, s); return two(Math.floor(s / 60)) + ':' + two(s % 60); }
     function setLayer(el, on) {
       el.classList.toggle('is-on', on);
       if (on) el.removeAttribute('inert'); else el.setAttribute('inert', '');
@@ -125,131 +127,138 @@
       var text = CAPTIONS[key] || '';
       if (text && text !== lastCaption) { caption.textContent = text; lastCaption = text; }
     }
+    function showBadge() { badge.classList.toggle('is-on', canHover && hovering && phase === 'countdown' && !paused); }
     function render() {
-      mac.setAttribute('data-stage', state);
-      setLayer(nudge, state === 'nudge');
-      setLayer(bs, state === 'break' || state === 'done');
-      setLayer(dim, state === 'away' || state === 'locked');
-      setLayer(idle, state === 'idle');
-      var icon = 'media/mascot.svg', label = mmss(work);
-      if (state === 'paused') { icon = 'media/paused.svg'; label = 'Paused'; }
-      else if (state === 'break' || state === 'done' || state === 'locked') { label = 'Break'; }
-      else if (state === 'away' || state === 'idle') { icon = 'media/sleeping.svg'; label = 'Idle'; }
-      if (mbIcon.getAttribute('src') !== icon) mbIcon.setAttribute('src', icon);
+      mac.setAttribute('data-stage', phase);
+      setLayer(nudge, phase === 'countdown');
+      setLayer(bs, phase === 'break');
+      setLayer(idle, phase === 'idle-toast');
+      var label = phase === 'countdown' ? clock(secs) : phase === 'break' ? 'Break' : phase === 'idle-toast' ? 'Idle' : '00:00';
       mbTime.textContent = label;
-      mbItem.setAttribute('aria-label', state === 'paused' ? 'Resume the timer' : 'Pause the timer (' + label + ')');
-      nudgeTime.textContent = clock(work);
+      mbLabel.textContent = ' menu bar timer';
+      nudgeTime.textContent = paused ? 'Paused' : clock(secs);
+      nudgeSub.textContent = paused ? 'Resuming countdown in ' + pauseLeft + 's...' : 'Your eyes deserve a short rest soon...';
+      pauseIcon.setAttribute('href', paused ? '#s-play' : '#s-pause');
+      pauseLabel.textContent = paused ? pauseLeft + 's' : 'Pause';
+      snooze1.disabled = used1; snooze2.disabled = used2;
+      badgeText.textContent = 'Break in ' + secs + 's';
       bsTime.textContent = clock(left);
+      showBadge();
       steps.forEach(function (b) {
         var g = b.getAttribute('data-go');
-        var on = (g === 'nudge' && state === 'nudge') || (g === 'break' && /^(break|done|locked)$/.test(state)) || (g === 'away' && /^(away|idle)$/.test(state));
+        var on = (g === 'nudge' && phase === 'countdown') || (g === 'break' && phase === 'break') || (g === 'away' && /^idle/.test(phase));
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
     }
-    function go(next, captionKey) {
-      if (next === 'away') dimText.textContent = 'You step away for a few minutes…';
-      state = next; render(); say(captionKey || next);
-    }
 
+    function go(next) {
+      phase = next;
+      if (next === 'idle-toast') { toastElapsed = 0; setRing(1); }
+      render(); say(paused && next === 'countdown' ? 'paused' : next);
+      schedule();
+    }
+    function startCountdown() { secs = COUNTDOWN; paused = false; pauseLeft = 0; used1 = false; used2 = false; go('countdown'); }
     function startBreak() {
-      tip = (tip + 1) % TIPS.length; bsTip.textContent = TIPS[tip];
-      bsClock.textContent = timeOfDay(new Date());
-      left = BREAK_LEN; nudgeClosed = false; go('break');
+      bsTip.textContent = TIPS[Math.floor(Math.random() * TIPS.length)];
+      left = BREAK; go('break');
     }
-    function afterBreak() { work = 20 * 60; awayIn = 3; ff = false; go('work'); }
-    function backToWork(resetTimer, key) {
-      if (resetTimer) work = 20 * 60;
-      ff = true; nudgeClosed = false; awayIn = 0; go('work', key);
-    }
+    function reset() { secs = COUNTDOWN; paused = false; pauseLeft = 0; used1 = false; used2 = false; go('workspace'); }
 
-    function tick() {
-      switch (state) {
-        case 'work':
-          if (awayIn > 0) {
-            work -= 1;
-            if (--awayIn === 0) { left = 3; go('away'); }
-            break;
-          }
-          work -= ff ? Math.max(1, Math.round((work - NUDGE_AT) / 6)) : 1;
-          if (ff && work <= NUDGE_AT + 1) ff = false;
-          if (work <= 0) startBreak();
-          else if (work <= NUDGE_AT && !nudgeClosed) go('nudge');
-          break;
-        case 'nudge':
-          work -= 1;
-          if (work <= 0) startBreak();
+    // One step of the clock: what a second (or a phase's wait) ending means in each phase
+    function step() {
+      switch (phase) {
+        case 'workspace': startCountdown(); return;
+        case 'countdown':
+          if (paused) { if (--pauseLeft <= 0) { paused = false; say('countdown'); } }
+          else if (--secs <= 0) { startBreak(); return; }
           break;
         case 'break':
-          left -= 1;
-          if (left <= 0) { left = 4; go('done'); }
+          if (--left <= 0) { go('idle-delay'); return; }
           break;
-        case 'done':
-          if (--left <= 0) afterBreak();
-          break;
-        case 'locked':
-          if (--left <= 0) { left = 4; go('done'); }
-          break;
-        case 'away':
-          if (--left <= 0) { left = 12; go('idle'); }
-          break;
-        case 'idle':
-          if (--left <= 0) backToWork(false, 'stay');
-          break;
+        case 'idle-delay': go('idle-toast'); return;
       }
-      render();
+      render(); schedule();
     }
-    function loop() {
-      clearTimeout(timer);
+    function schedule() {
+      clearTimeout(timer); cancelAnimationFrame(toastRaf); cancelAnimationFrame(waveRaf);
       if (!running) return;
-      timer = setTimeout(function () { tick(); loop(); }, ff ? 90 : 1000);
+      if (phase === 'idle-toast') { toastLast = 0; toastRaf = requestAnimationFrame(toastFrame); return; }
+      if (phase === 'break' && !reduceMotion) { waveLast = 0; waveRaf = requestAnimationFrame(waveFrame); }
+      timer = setTimeout(step, (phase === 'workspace' ? WORK : phase === 'idle-delay' ? IDLE_DELAY : 1) * 1000);
     }
-    function restartLoop() { if (running) loop(); }
+
+    // "Was that a break?": the border runs down clockwise, then the demo starts over
+    function setRing(progress) {
+      ring.forEach(function (p) { p.style.strokeDashoffset = String(100 * (1 - progress)); });
+    }
+    function toastFrame(now) {
+      if (phase !== 'idle-toast' || !running) return;
+      if (toastLast) toastElapsed += now - toastLast;
+      toastLast = now;
+      var progress = Math.max(0, 1 - toastElapsed / (TOAST * 1000));
+      setRing(progress);
+      if (progress > 0) toastRaf = requestAnimationFrame(toastFrame); else reset();
+    }
+
+    // The break screen's aurora: two sine waves, redrawn about 30 times a second
+    function wavePath(frequency, amplitude, offset) {
+      var width = 1000, height = 700, mid = height / 2, d = 'M 0 ' + mid;
+      for (var x = 0; x <= width; x += 20) {
+        d += ' L ' + x + ' ' + (mid + Math.sin(x / width * frequency * Math.PI * 2 + offset) * amplitude).toFixed(1);
+      }
+      return d + ' L ' + width + ' ' + height + ' L 0 ' + height + ' Z';
+    }
+    function drawWaves() {
+      wave1.setAttribute('d', wavePath(1.1, 85 + Math.sin(waveT * 0.4) * 15, waveT * 0.6));
+      wave2.setAttribute('d', wavePath(0.75, 100 + Math.cos(waveT * 0.3) * 20, -waveT * 0.4));
+    }
+    function waveFrame(now) {
+      if (phase !== 'break' || !running) return;
+      if (!waveLast || now - waveLast >= 33) {
+        if (waveLast) waveT += (now - waveLast) / 1000 * 1.2; // the original adds 0.02 a frame at 60 fps
+        waveLast = now;
+        drawWaves();
+      }
+      waveRaf = requestAnimationFrame(waveFrame);
+    }
 
     mac.addEventListener('click', function (e) {
       var btn = e.target.closest('[data-act]');
-      if (!btn) {
-        if (state === 'done' && e.target.closest('#breakscreen')) { afterBreak(); restartLoop(); }
-        return;
-      }
+      if (!btn || btn.disabled) return;
       switch (btn.getAttribute('data-act')) {
         case 'start': startBreak(); break;
-        case 'close': nudgeClosed = true; go('work', 'closed'); break;
-        case 'snooze1': work = 60; ff = true; nudgeClosed = false; awayIn = 0; go('work', 'snoozed'); break;
-        case 'snooze5': work = 300; ff = true; nudgeClosed = false; awayIn = 0; go('work', 'snoozed'); break;
-        case 'pause': go('paused'); break;
-        case 'skip': afterBreak(); break;
-        case 'lock': left = 2; dimText.textContent = 'Screen locked'; go('locked'); break;
-        case 'resume': afterBreak(); break;
-        case 'stay': backToWork(false, 'stay'); break;
-        case 'reset': backToWork(true, 'reset'); break;
+        case 'close': reset(); break;
+        case 'snooze1': if (!used1) { secs += 60; used1 = true; render(); } break;
+        case 'snooze2': if (!used2) { secs += 120; used2 = true; render(); } break;
+        case 'pause':
+          paused = !paused; pauseLeft = paused ? PAUSE : 0;
+          render(); say(paused ? 'paused' : 'countdown'); schedule();
+          break;
+        case 'skip': go('idle-delay'); break;
+        case 'stay': case 'reset': reset(); break;
       }
-      restartLoop();
     });
-    mac.addEventListener('keydown', function (e) {
-      if (state === 'done' && !e.target.closest('[data-act]')) { afterBreak(); restartLoop(); }
-    });
-    mbItem.addEventListener('click', function () {
-      if (state === 'paused') { nudgeClosed = false; go('work'); }
-      else if (state === 'work' || state === 'nudge') { go('paused'); }
-      restartLoop();
-    });
+    if (canHover) {
+      mac.addEventListener('mousemove', function (e) {
+        var r = mac.getBoundingClientRect();
+        badge.style.transform = 'translate(' + (e.clientX - r.left + 15) + 'px,' + (e.clientY - r.top + 5) + 'px)';
+      });
+      mac.addEventListener('mouseenter', function () { hovering = true; showBadge(); });
+      mac.addEventListener('mouseleave', function () { hovering = false; showBadge(); });
+    }
     steps.forEach(function (b) {
       b.addEventListener('click', function () {
         var g = b.getAttribute('data-go');
-        ff = false; awayIn = 0; nudgeClosed = false;
-        if (g === 'nudge') { work = NUDGE_AT; go('nudge'); }
+        if (g === 'nudge') startCountdown();
         else if (g === 'break') startBreak();
-        else { work = 19 * 60 + 41; left = 3; go('away'); }
-        restartLoop();
+        else go('idle-delay');
       });
     });
 
     menuClock(); setInterval(menuClock, 30000);
+    drawWaves(); setRing(1);
     render();
-    onView(mac, function (v) {
-      running = v;
-      if (v) loop(); else clearTimeout(timer);
-    }, { threshold: 0.35 });
+    onView(mac, function (v) { running = v; schedule(); }, { threshold: 0.35 });
   })();
 
   /* ---------- Wellness reminders: the app's own Lottie animations and sounds ---------- */
