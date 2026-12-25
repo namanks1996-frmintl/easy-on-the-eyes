@@ -52,6 +52,9 @@
   <symbol id="i-menubar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="19" height="17" rx="3"/><path d="M2.5 8h19M14 5.8h4"/></g></symbol>
   <symbol id="i-bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></g></symbol>
   <symbol id="i-sliders" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></g></symbol>
+  <symbol id="i-keyboard" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M8 14h8"/></g></symbol>
+  <symbol id="i-wand" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L15 9M13 7l4 4"/><path d="M18 3v3M16.5 4.5h3M20 9.5v2M19 10.5h2M9 3.5v2M8 4.5h2"/></g></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h16M7 16v-4M12 16V7M17 16v-6"/></g></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
 </svg>
 
@@ -63,6 +66,7 @@
       <a class="opt" href="#features">Features</a>
       <a class="opt" href="#pricing">Pro</a>
       <a class="opt" href="support/">Support</a>
+      <a class="opt" href="https://easyontheeyes.featurebase.app/roadmap">Roadmap</a>
       <a class="opt" href="privacy/">Privacy</a>
       <a class="btn btn-brand btn-sm nav-cta" href="#download">Download</a>
     </nav>
@@ -212,14 +216,16 @@
         <article class="card wide" data-reveal>
           <div class="card-icon"><svg><use href="#i-bars"/></svg></div>
           <h3>Smart Pause</h3>
-          <p>Breaks hold while you're on a call. With Pro, they also wait while you watch a video, work in a focus app, play or present full screen, share your screen, or sit in a meeting on your calendar.</p>
+          <p>Breaks hold while you're on a call. With Pro, they also wait while you watch a video, work in a focus app, play full screen, give a presentation, share your screen, sit in a meeting on your calendar, or have a Focus on.</p>
           <ul class="chips" aria-label="Smart Pause waits for">
             <li>Calls <span class="tag tag-free">Free</span></li>
             <li>Videos</li>
             <li>Focus apps</li>
             <li>Full screen</li>
+            <li>Presentations</li>
             <li>Screen sharing</li>
             <li>Calendar meetings</li>
+            <li>Focus modes</li>
           </ul>
           <p class="note">It all works on your Mac, and nothing it notices is sent anywhere. The <a href="privacy/">privacy policy</a> lists exactly what it checks.</p>
         </article>
@@ -227,6 +233,21 @@
           <div class="card-icon"><svg><use href="#i-away"/></svg></div>
           <div class="card-title-row"><h3>Notices when you step away</h3><span class="tag tag-free">Free</span></div>
           <p>Time away from the keyboard and mouse doesn't count toward your next break. When you come back, it asks whether that was a break.</p>
+        </article>
+        <article class="card" data-reveal>
+          <div class="card-icon"><svg><use href="#i-keyboard"/></svg></div>
+          <div class="card-title-row"><h3>Lets you finish the sentence</h3><span class="tag tag-free">Free</span></div>
+          <p>If you're typing or dictating when a break is due, it waits until you pause for a few seconds, for up to the time you choose.</p>
+        </article>
+        <article class="card" data-reveal style="--d:.06s">
+          <div class="card-icon"><svg><use href="#i-chart"/></svg></div>
+          <div class="card-title-row"><h3>See your week</h3><span class="tag tag-free">Free</span></div>
+          <p>Today's breaks and rest time, a chart of the last seven days, and a desktop widget with your next break.</p>
+        </article>
+        <article class="card" data-reveal style="--d:.12s">
+          <div class="card-icon"><svg><use href="#i-wand"/></svg></div>
+          <div class="card-title-row"><h3>Shortcuts and Siri</h3><span class="tag tag-free">Free</span></div>
+          <p>Start, pause, snooze or skip a break, or lock your Mac, from Shortcuts, Spotlight or Siri. With Pro, change settings, add a Focus filter and run your own shortcuts when a break starts or ends.</p>
         </article>
         <article class="card" data-reveal>
           <div class="card-icon"><svg><use href="#i-menubar"/></svg></div>
@@ -241,7 +262,7 @@
         <article class="card" data-reveal style="--d:.12s">
           <div class="card-icon"><svg><use href="#i-bell"/></svg></div>
           <div class="card-title-row"><h3>A heads-up first</h3><span class="tag tag-pro">Pro</span></div>
-          <p>A nudge a few seconds before each break, and an optional countdown next to your cursor.</p>
+          <p>A nudge a few seconds before each break, an optional countdown next to your cursor, and a reminder if a break runs past its time.</p>
         </article>
         <article class="card" data-reveal>
           <div class="card-icon"><svg><use href="#i-timer"/></svg></div>
@@ -346,6 +367,8 @@
               <li>A focus timer with short rests, and a longer one after each cycle</li>
               <li>Your own lengths and number of rounds</li>
               <li>Alerts when a sprint or rest ends, even with the app closed</li>
+              <li>Screen Time shields that cover distracting apps during rests</li>
+              <li>Home Screen widgets</li>
             </ul>
           </div>
           <div class="card">
@@ -359,7 +382,7 @@
             </ul>
           </div>
         </div>
-        <p class="note">Pair once by scanning a code on your Mac. Your devices talk to each other directly over your Wi-Fi, encrypted: no account, no server, no cloud.</p>
+        <p class="note">Pair once by typing a code shown on your Mac, or by scanning a QR code. On the same Wi-Fi your devices talk to each other directly, encrypted. Away from it, messages pass through a small relay and Apple's push service, sealed so only your devices can read them. No account needed.</p>
       </div>
       <div class="devices" data-reveal style="--d:.12s">
         <div class="glow-blob" style="left:5%;top:10%;background:#4d41ff"></div>
@@ -389,8 +412,10 @@
             <li>Skip and snooze</li>
             <li>Menu bar countdown, pause and active hours</li>
             <li>Idle and stepped-away detection</li>
-            <li>Pause during calls</li>
-            <li>A focus timer on iPhone and iPad</li>
+            <li>Pause during calls, and wait while you type or dictate</li>
+            <li>Activity history and a desktop widget</li>
+            <li>Break controls in Shortcuts, Spotlight and Siri</li>
+            <li>A focus timer and Screen Time shields on iPhone and iPad</li>
           </ul>
         </article>
         <article class="card price-card pro-card" data-reveal style="--d:.08s">
@@ -402,11 +427,12 @@
             <div class="plan"><span class="pn">Lifetime</span><span class="pp">$49.99</span><span class="pd">One payment, no renewals, for one person</span></div>
           </div>
           <ul class="ticks">
-            <li>Smart Pause for videos, focus apps, full screen and screen sharing</li>
+            <li>Smart Pause for videos, focus apps, full screen, presentations and screen sharing</li>
             <li>Blink, posture and hydration reminders</li>
             <li>Long breaks, Balanced and Brutal modes</li>
             <li>Pre-break nudge and cursor countdown</li>
-            <li>Calendar pause, custom shortcuts and app icons</li>
+            <li>Calendar pause, custom keyboard shortcuts and app icons</li>
+            <li>Siri settings, Focus filters and shortcuts that run on breaks</li>
             <li>Your Mac's breaks on iPhone, iPad and Apple Watch</li>
           </ul>
         </article>
@@ -450,7 +476,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <a class="brand" href="./"><img src="icon.png" alt="">Easy on the eyes</a>
-    <nav aria-label="Footer"><a href="./">Home</a><a href="support/">Support</a><a href="privacy/">Privacy Policy</a><a href="mailto:naman@farmintelai.com">Contact</a></nav>
+    <nav aria-label="Footer"><a href="./">Home</a><a href="support/">Support</a><a href="https://easyontheeyes.featurebase.app/help">Help Center</a><a href="https://easyontheeyes.featurebase.app/">Feedback</a><a href="https://easyontheeyes.featurebase.app/roadmap">Roadmap</a><a href="https://easyontheeyes.featurebase.app/changelog">What's New</a><a href="privacy/">Privacy Policy</a><a href="mailto:naman@farmintelai.com">Contact</a></nav>
     <p class="small">Screen breaks for your Mac, with companion apps for iPhone, iPad and Apple Watch.</p>
   </div>
 </footer>
